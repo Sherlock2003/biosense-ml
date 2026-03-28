@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: biosense-ml-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: THINGSPEAK_CHANNEL_ID
+        value: YOUR_CHANNEL_ID_HERE
+      - key: THINGSPEAK_READ_API_KEY
+        value: YOUR_READ_API_KEY_HERE
